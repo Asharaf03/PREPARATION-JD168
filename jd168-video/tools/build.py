@@ -199,7 +199,7 @@ index = f"""<!doctype html>
       #camB {{ z-index: 3; }}
       .br-wrap {{ position: absolute; z-index: 5; overflow: hidden; opacity: 1; }}
       .br-wrap.full {{ inset: 0; }}
-      .br-wrap.pip {{ left: 470px; top: 300px; width: 520px; height: 924px; border-radius: 36px; border: 8px solid #fff;
+      .br-wrap.pip {{ left: 500px; top: 250px; width: 470px; height: 835px; border-radius: 36px; border: 8px solid #fff;
                       box-shadow: 0 30px 80px rgba(0,0,0,.55); opacity: 0; }}
       .br-wrap video {{ position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }}
       #montage {{ position: absolute; inset: 0; z-index: 4; overflow: hidden; }}
@@ -447,7 +447,8 @@ graphics = f"""<template>
 """
 open(os.path.join(ROOT, "compositions/graphics.html"), "w").write(graphics)
 
-# ---------- captions.html ----------
+# ---------- captions.html  ("Snooker Tape" style) ----------
+KEY = {"KLANG", "JD168", "ANNIVERSARY", "BUNTING", "PREPARATION", "26", "DESEMBER", "31", "TOURNAMENT", "RM60,000", "NEGARA", "MALAYSIA", "GO"}
 ch, cj = [], []
 n = 0
 for gi, grp in enumerate(groups):
@@ -457,23 +458,57 @@ for gi, grp in enumerate(groups):
     nxt = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else t1 + 0.3
     end = fr(min(max(t1 + 0.12, t0 + 0.4), nxt))
     t0 = fr(max(0.1, t0 - 0.03))
-    ws = "".join(f'<span class="cw" id="cw-{n}-{j}">{html.escape(clean(w["text"]))}</span> ' for j, w in enumerate(grp))
-    ch.append(f'<div id="cg-{n}" class="clip cg" data-start="{t0}" data-duration="{fr(end - t0)}" data-track-index="0">{ws.strip()}</div>')
-    cj.append(f'tl.fromTo("#cg-{n}", {{opacity: 0, y: 24, scale: 0.92}}, {{opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2)"}}, 0 + {t0});')
+    spans = []
     for j, w in enumerate(grp):
+        txt = clean(w["text"])
+        k = txt in KEY
+        cls = "cw key" if k else "cw"
+        rot = (-3 if (gi + j) % 2 == 0 else 2) if k else 0
+        tape = f'<span class="tape" id="tp-{n}-{j}" style="--r:{rot}deg"></span>' if k else ""
+        spans.append(
+            f'<span class="{cls}" id="cw-{n}-{j}">{tape}<span class="mask"><span class="tx" id="tx-{n}-{j}">{html.escape(txt)}</span></span>'
+            f'<span class="ball" id="bl-{n}-{j}"></span></span>'
+        )
+    ch.append(f'<div id="cg-{n}" class="clip cg" data-start="{t0}" data-duration="{fr(end - t0)}" data-track-index="0">{"".join(spans)}</div>')
+    cj.append(f'tl.fromTo("#cg-{n}", {{opacity: 0}}, {{opacity: 1, duration: 0.01}}, {t0});')
+    for j, w in enumerate(grp):
+        k = clean(w["text"]) in KEY
+        # every word is in place from the group start, revealed by a rise; the spoken word gets the ball
+        rt = fr(t0 + j * 0.05)
+        cj.append(f'tl.fromTo("#tx-{n}-{j}", {{yPercent: 105}}, {{yPercent: 0, duration: 0.22, ease: "expo.out"}}, {rt});')
+        if k:
+            cj.append(f'tl.fromTo("#tp-{n}-{j}", {{scaleX: 0}}, {{scaleX: 1, duration: 0.2, ease: "power4.out"}}, {rt});')
         ws_t = fr(max(t0, w["start"]))
-        cj.append(f'tl.fromTo("#cw-{n}-{j}", {{color: "#ffffff", scale: 1}}, {{color: "#f5c542", scale: 1.1, duration: 0.08, ease: "power2.out"}}, {ws_t});')
-        cj.append(f'tl.to("#cw-{n}-{j}", {{color: "#ffffff", scale: 1, duration: 0.1}}, {fr(max(ws_t + 0.1, w["end"]))});')
+        we_t = fr(max(ws_t + 0.12, min(w["end"], grp[j + 1]["start"] if j + 1 < len(grp) else end - 0.05)))
+        cj.append(f'tl.fromTo("#bl-{n}-{j}", {{scale: 0, y: -30}}, {{scale: 1, y: 0, duration: 0.18, ease: "back.out(3)"}}, {ws_t});')
+        cj.append(f'tl.to("#bl-{n}-{j}", {{scale: 0, duration: 0.08, ease: "power2.in"}}, {we_t});')
+        if not k:
+            cj.append(f'tl.fromTo("#tx-{n}-{j}", {{color: "#ffffff"}}, {{color: "#ffe28a", duration: 0.06}}, {ws_t});')
+            cj.append(f'tl.to("#tx-{n}-{j}", {{color: "#ffffff", duration: 0.1}}, {we_t});')
+    # exit: words drop back into their masks
+    for j in range(len(grp)):
+        cj.append(f'tl.to("#tx-{n}-{j}", {{yPercent: -105, duration: 0.12, ease: "power3.in"}}, {fr(end - 0.13)});')
     cj.append(f'tl.set("#cg-{n}", {{opacity: 0}}, {fr(end - 0.001)});')
     n += 1
 
 captions = f"""<template>
   <style>
     #root {{ position: absolute; inset: 0; overflow: visible; }}
-    .cg {{ position: absolute; left: 0; width: 100%; top: 1130px; text-align: center; overflow: visible;
-           font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 70px; line-height: 1.1; color: #fff;
-           -webkit-text-stroke: 10px #000; paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.55); }}
-    .cw {{ display: inline-block; margin: 0 9px; }}
+    .cg {{ position: absolute; left: 60px; right: 60px; top: 1110px; display: flex; flex-wrap: wrap; justify-content: center;
+           align-items: center; gap: 6px 22px; overflow: visible; opacity: 0; }}
+    .cw {{ position: relative; display: inline-flex; align-items: center; padding-bottom: 34px; }}
+    .mask {{ display: inline-block; overflow: hidden; padding: 4px 2px 0; }}
+    .tx {{ display: inline-block; font-family: "League Gothic", sans-serif; font-size: 118px; line-height: 0.95;
+           letter-spacing: 0.01em; text-transform: uppercase; color: #fff;
+           text-shadow: 0 4px 0 #0b3d24, 0 10px 24px rgba(0,0,0,.55); }}
+    .key .tx {{ font-family: "Archivo Black", sans-serif; font-size: 70px; line-height: 1.12; color: #111;
+                text-shadow: none; padding: 0 18px; }}
+    .tape {{ position: absolute; left: -6px; right: -6px; top: 2px; bottom: 32px; background: linear-gradient(180deg, #ffe07a, #f5c542 55%, #d99a1e);
+             transform: rotate(var(--r)) skewX(-10deg); transform-origin: left center; border-radius: 6px;
+             box-shadow: 0 10px 26px rgba(0,0,0,.45), inset 0 -6px 0 rgba(0,0,0,.12); }}
+    .ball {{ position: absolute; left: 50%; bottom: 0; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%;
+             background: radial-gradient(circle at 35% 30%, #fff 0 12%, #ff6b5f 22%, #d4201a 60%, #7d0d0a 100%);
+             box-shadow: 0 6px 10px rgba(0,0,0,.45); transform: scale(0); }}
   </style>
   <div id="root" data-composition-id="captions" data-width="{W}" data-height="{H}">
     {chr(10).join("    " + x for x in ch).strip()}
