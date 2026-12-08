@@ -1,0 +1,38 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .bw { position: absolute; left: 0; width: 100%; text-align: center; font-family: "Archivo Black", sans-serif;
+           line-height: 0.86; letter-spacing: -0.02em; text-transform: uppercase; }
+    .bl { display: block; background: linear-gradient(180deg, #fff6d0 0%, #f5c542 45%, #c8871a 100%);
+           -webkit-background-clip: text; background-clip: text; color: transparent;
+           filter: drop-shadow(0 10px 30px rgba(0,0,0,.45)); }
+    .bl:nth-child(2) { background: none; color: #fff; -webkit-text-stroke: 0; }
+  </style>
+  <div id="root" data-composition-id="behind" data-width="1080" data-height="1920">
+    <div id="bh-0" class="clip bw" data-start="0.0333" data-duration="2.6" data-track-index="0" style="top:640px;font-size:170px" data-layout-allow-overflow data-layout-allow-overlap><span class="bl" id="bh-0-0">RM60,000</span></div>
+    <div id="bh-1" class="clip bw" data-start="2.7333" data-duration="2.5333" data-track-index="0" style="top:520px;font-size:220px" data-layout-allow-overflow data-layout-allow-overlap><span class="bl" id="bh-1-0">J TRICK</span><span class="bl" id="bh-1-1">KLANG</span></div>
+    <div id="bh-2" class="clip bw" data-start="20.1333" data-duration="3.6" data-track-index="0" style="top:470px;font-size:270px" data-layout-allow-overflow data-layout-allow-overlap><span class="bl" id="bh-2-0">26–31</span><span class="bl" id="bh-2-1">DIS</span></div>
+    <div id="bh-3" class="clip bw" data-start="23.8333" data-duration="2.3333" data-track-index="0" style="top:600px;font-size:122px" data-layout-allow-overflow data-layout-allow-overlap><span class="bl" id="bh-3-0">BIG</span><span class="bl" id="bh-3-1">TOURNAMENT</span></div>
+    <div id="bh-4" class="clip bw" data-start="36.9333" data-duration="0.7" data-track-index="0" style="top:600px;font-size:190px" data-layout-allow-overflow data-layout-allow-overlap><span class="bl" id="bh-4-0">LET&#x27;S GO</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#bh-0-0", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 0.0667);
+    tl.to("#bh-0-0", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 2.4);
+    tl.fromTo("#bh-1-0", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 2.7667);
+    tl.to("#bh-1-0", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 5.0333);
+    tl.fromTo("#bh-1-1", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 2.9);
+    tl.to("#bh-1-1", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 5.0333);
+    tl.fromTo("#bh-2-0", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 20.1667);
+    tl.to("#bh-2-0", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 23.5);
+    tl.fromTo("#bh-2-1", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 20.3);
+    tl.to("#bh-2-1", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 23.5);
+    tl.fromTo("#bh-3-0", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 23.8667);
+    tl.to("#bh-3-0", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 25.9333);
+    tl.fromTo("#bh-3-1", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 24.0);
+    tl.to("#bh-3-1", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 25.9333);
+    tl.fromTo("#bh-4-0", {opacity: 0, y: 120, scale: 1.25, filter: "blur(12px)"}, {opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out"}, 36.9667);
+    tl.to("#bh-4-0", {opacity: 0, y: -60, duration: 0.2, ease: "power3.in"}, 37.4);
+    window.__timelines["behind"] = tl;
+  </script>
+</template>
