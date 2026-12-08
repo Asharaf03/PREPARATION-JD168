@@ -1,0 +1,640 @@
+{
+ "hook": {
+  "name": "hook",
+  "src": [
+   28.7,
+   31.36
+  ],
+  "behind": true
+ },
+ "segments": [
+  {
+   "name": "S1 sampai",
+   "src": [
+    0.95,
+    3.58
+   ],
+   "behind": true
+  },
+  {
+   "name": "S2 venue",
+   "src": [
+    3.76,
+    12.55
+   ]
+  },
+  {
+   "name": "S3 persiapan",
+   "src": [
+    15.68,
+    19.13
+   ]
+  },
+  {
+   "name": "S4 set up",
+   "src": [
+    20.16,
+    22.72
+   ]
+  },
+  {
+   "name": "S5 tarikh",
+   "src": [
+    23.76,
+    27.45
+   ],
+   "behind": true
+  },
+  {
+   "name": "S6 hadiah",
+   "src": [
+    27.7,
+    31.36
+   ],
+   "behind": true
+  },
+  {
+   "name": "S7 pemain",
+   "src": [
+    33.06,
+    37.52
+   ]
+  },
+  {
+   "name": "S8 jom tengok",
+   "src": [
+    38.73,
+    43.69
+   ]
+  },
+  {
+   "name": "S9 lets go",
+   "src": [
+    44.99,
+    45.76
+   ],
+   "behind": true
+  }
+ ],
+ "camera": [
+  {
+   "o": 0,
+   "s": 1.45,
+   "y": -60
+  },
+  {
+   "seg": 1,
+   "s": 1.12
+  },
+  {
+   "seg": 2,
+   "s": 1.0
+  },
+  {
+   "o": 7.2,
+   "s": 1.3,
+   "y": -40,
+   "dur": 0.5
+  },
+  {
+   "seg": 3,
+   "s": 1.25,
+   "y": -40
+  },
+  {
+   "seg": 4,
+   "s": 1.0
+  },
+  {
+   "seg": 5,
+   "s": 1.4,
+   "y": -50
+  },
+  {
+   "seg": 6,
+   "s": 1.15
+  },
+  {
+   "o": 26.2,
+   "s": 1.5,
+   "y": -70,
+   "dur": 0.35,
+   "ease": "expo.out"
+  },
+  {
+   "seg": 7,
+   "s": 1.0
+  },
+  {
+   "seg": 8,
+   "s": 1.25,
+   "y": -30
+  },
+  {
+   "seg": 9,
+   "s": 1.55,
+   "y": -80
+  }
+ ],
+ "cutaways": [
+  {
+   "clip": "6162",
+   "o0": 10.03,
+   "dur": 2.0
+  },
+  {
+   "clip": "6163",
+   "o0": 12.03,
+   "dur": 2.07,
+   "rate": 0.85
+  },
+  {
+   "clip": "6150",
+   "o0": 15.8,
+   "dur": 1.73
+  },
+  {
+   "clip": "6131",
+   "o0": 18.0,
+   "dur": 2.0,
+   "pip": true
+  },
+  {
+   "clip": "6158",
+   "o0": 27.9,
+   "dur": 3.5
+  },
+  {
+   "clip": "6134",
+   "o0": 34.67,
+   "dur": 2.1,
+   "ms": 0.1,
+   "pip": true
+  }
+ ],
+ "montage": [
+  {
+   "clip": "6139",
+   "dur": 1.0,
+   "ms": 0.5
+  },
+  {
+   "clip": "6131",
+   "dur": 0.8,
+   "ms": 0.9
+  },
+  {
+   "clip": "6132",
+   "dur": 0.7,
+   "ms": 0.5
+  },
+  {
+   "clip": "6134",
+   "dur": 0.8,
+   "ms": 1.0
+  },
+  {
+   "clip": "6145",
+   "dur": 0.7,
+   "ms": 1.2
+  },
+  {
+   "clip": "6146",
+   "dur": 0.7,
+   "ms": 0.9
+  },
+  {
+   "clip": "6147",
+   "dur": 0.7,
+   "ms": 0.6
+  },
+  {
+   "clip": "6148",
+   "dur": 0.8,
+   "ms": 1.2
+  },
+  {
+   "clip": "6156",
+   "dur": 0.7,
+   "ms": 0.5
+  },
+  {
+   "clip": "6157",
+   "dur": 0.7,
+   "ms": 0.5
+  },
+  {
+   "clip": "6159",
+   "dur": 0.7,
+   "ms": 0.6
+  },
+  {
+   "clip": "6160",
+   "dur": 0.7,
+   "ms": 0.5
+  },
+  {
+   "clip": "6162",
+   "dur": 0.9,
+   "ms": 0.9
+  },
+  {
+   "clip": "6163",
+   "dur": 1.6,
+   "ms": 0.1,
+   "rate": 0.9,
+   "push": [
+    1.2,
+    1.0
+   ]
+  }
+ ],
+ "endcard": {
+  "clip": "6158",
+  "dur": 4.5,
+  "ms": 0.3,
+  "rate": 0.6
+ },
+ "behind": [
+  {
+   "o": 0.03,
+   "dur": 2.6,
+   "lines": [
+    "RM60,000"
+   ],
+   "y": 640,
+   "size": 170
+  },
+  {
+   "o": 2.72,
+   "dur": 2.55,
+   "lines": [
+    "J TRICK",
+    "KLANG"
+   ],
+   "y": 520,
+   "size": 220
+  },
+  {
+   "o": 20.15,
+   "dur": 3.6,
+   "lines": [
+    "26–31",
+    "DIS"
+   ],
+   "y": 470,
+   "size": 270
+  },
+  {
+   "o": 23.84,
+   "dur": 2.32,
+   "lines": [
+    "BIG",
+    "TOURNAMENT"
+   ],
+   "y": 600,
+   "size": 122
+  },
+  {
+   "o": 36.93,
+   "dur": 0.7,
+   "lines": [
+    "LET'S GO"
+   ],
+   "y": 600,
+   "size": 190
+  }
+ ],
+ "graphics": [
+  {
+   "kind": "label",
+   "o": 0.1,
+   "dur": 2.5,
+   "text": "HADIAH JUARA"
+  },
+  {
+   "kind": "lower",
+   "o": 5.35,
+   "dur": 3.0,
+   "kicker": "VENUE",
+   "title": "J Trick, Klang"
+  },
+  {
+   "kind": "title",
+   "o": 10.1,
+   "dur": 3.9,
+   "lines": [
+    "JD168 · The J Trick",
+    "Anniversary",
+    "Snooker Championship 2026"
+   ]
+  },
+  {
+   "kind": "label",
+   "o": 14.15,
+   "dur": 1.6,
+   "text": "PERSIAPAN"
+  },
+  {
+   "kind": "date",
+   "o": 18.6,
+   "dur": 1.45,
+   "month": "DIS",
+   "days": "2026"
+  },
+  {
+   "kind": "badge",
+   "o": 26.2,
+   "dur": 1.24,
+   "kicker": "HADIAH JUARA",
+   "value": 60000
+  },
+  {
+   "kind": "chips",
+   "o": 28.4,
+   "dur": 3.0,
+   "gap": 1.85,
+   "items": [
+    "PEMAIN LUAR NEGARA",
+    "TOP PLAYER MALAYSIA"
+   ]
+  },
+  {
+   "kind": "label",
+   "o": 31.95,
+   "dur": 2.6,
+   "text": "JOM TENGOK PERSIAPAN"
+  },
+  {
+   "kind": "label",
+   "o": 37.7,
+   "dur": 11.4,
+   "text": "BEHIND THE SCENES",
+   "lane": 1
+  },
+  {
+   "kind": "kinetic",
+   "o": 37.63,
+   "dur": 11.5,
+   "words": [
+    "PERSIAPAN",
+    "TRUSS",
+    "PASANG",
+    "BUNTING",
+    "SET UP",
+    "HAMPIR",
+    "SIAP!"
+   ],
+   "times": [
+    37.7,
+    39.45,
+    40.95,
+    42.35,
+    43.85,
+    45.95,
+    47.55
+   ],
+   "durs": [
+    1.5,
+    1.4,
+    1.35,
+    1.45,
+    2.05,
+    1.55,
+    1.5
+   ],
+   "lane": 2
+  },
+  {
+   "kind": "end",
+   "o": 49.17,
+   "dur": 4.5
+  }
+ ],
+ "caption_hide": [
+  [
+   37.6,
+   60
+  ]
+ ],
+ "sfx": [
+  {
+   "file": "whoosh-short",
+   "o": 0.0,
+   "off": 0,
+   "vol": 0.5
+  },
+  {
+   "file": "impact-bass-1",
+   "o": 1.55,
+   "off": -0.04,
+   "vol": 0.55
+  },
+  {
+   "file": "whoosh-cinematic",
+   "o": 2.68,
+   "off": -2.47,
+   "vol": 0.45,
+   "lane": 1
+  },
+  {
+   "file": "pop",
+   "o": 5.45,
+   "off": -0.09,
+   "vol": 0.6
+  },
+  {
+   "file": "whoosh",
+   "o": 10.06,
+   "off": -0.13,
+   "vol": 0.55
+  },
+  {
+   "file": "sparkle",
+   "o": 10.3,
+   "off": 0,
+   "vol": 0.3,
+   "lane": 1
+  },
+  {
+   "file": "whoosh-short",
+   "o": 14.1,
+   "off": -0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "whoosh",
+   "o": 15.83,
+   "off": -0.13,
+   "vol": 0.5
+  },
+  {
+   "file": "pop",
+   "o": 18.05,
+   "off": -0.09,
+   "vol": 0.6,
+   "lane": 2
+  },
+  {
+   "file": "pop",
+   "o": 18.65,
+   "off": -0.09,
+   "vol": 0.45,
+   "lane": 1
+  },
+  {
+   "file": "whoosh-cinematic",
+   "o": 20.17,
+   "off": -2.47,
+   "vol": 0.45
+  },
+  {
+   "file": "whoosh-short",
+   "o": 23.86,
+   "off": -0.13,
+   "vol": 0.45
+  },
+  {
+   "file": "riser",
+   "o": 26.2,
+   "off": -3.44,
+   "vol": 0.35,
+   "lane": 1
+  },
+  {
+   "file": "impact-bass-1",
+   "o": 26.22,
+   "off": -0.04,
+   "vol": 0.6
+  },
+  {
+   "file": "whoosh",
+   "o": 27.93,
+   "off": -0.13,
+   "vol": 0.5,
+   "lane": 2
+  },
+  {
+   "file": "pop",
+   "o": 28.42,
+   "off": -0.09,
+   "vol": 0.6
+  },
+  {
+   "file": "pop",
+   "o": 30.27,
+   "off": -0.09,
+   "vol": 0.6
+  },
+  {
+   "file": "click-soft",
+   "o": 31.97,
+   "off": -0.04,
+   "vol": 0.8
+  },
+  {
+   "file": "pop",
+   "o": 34.7,
+   "off": -0.09,
+   "vol": 0.6
+  },
+  {
+   "file": "whoosh-cinematic",
+   "o": 37.67,
+   "off": -2.47,
+   "vol": 0.5,
+   "lane": 1
+  },
+  {
+   "file": "whoosh-short",
+   "o": 39.45,
+   "off": -0.13,
+   "vol": 0.35
+  },
+  {
+   "file": "whoosh",
+   "o": 40.95,
+   "off": -0.13,
+   "vol": 0.3
+  },
+  {
+   "file": "whoosh-short",
+   "o": 42.35,
+   "off": -0.13,
+   "vol": 0.35
+  },
+  {
+   "file": "whoosh",
+   "o": 43.85,
+   "off": -0.13,
+   "vol": 0.3
+  },
+  {
+   "file": "whoosh-short",
+   "o": 45.95,
+   "off": -0.13,
+   "vol": 0.35
+  },
+  {
+   "file": "impact-bass-1",
+   "o": 47.55,
+   "off": -0.04,
+   "vol": 0.45
+  },
+  {
+   "file": "impact-bass-2",
+   "o": 49.5,
+   "off": -1.95,
+   "vol": 0.5,
+   "lane": 1
+  },
+  {
+   "file": "sparkle",
+   "o": 50.2,
+   "off": 0,
+   "vol": 0.35
+  }
+ ],
+ "full_transcript": [
+  [
+   0.0,
+   3.68,
+   "Ok guys, so sekarang ni aku dah sampai di J Trick Klang guys."
+  ],
+  [
+   3.68,
+   12.56,
+   "Ok, kalau kau nak tahu J Trick Klang ni venue untuk JD168 Anniversary J Trick Snooker Tournament Championship 2026 guys."
+  ],
+  [
+   12.7,
+   22.66,
+   "Yang mana sekarang ni aku datang sini, ok aku buat bahan-bahan ni kita nak buat preparation sikit, kita nak pasang bunting, segala benda lah kita nak pasang, kita nak set up untuk bulan 12 ni."
+  ],
+  [
+   22.66,
+   31.12,
+   "Yang mana 26 Desember sampai 31 guys, kita ada tournament, big tournament dekat sini, Champion RM60,000."
+  ],
+  [
+   32.22,
+   37.52,
+   "Yang mana melibatkan player luar negara dan juga dalam Malaysia, top player juga."
+  ],
+  [
+   38.7,
+   44.78,
+   "So sekarang aku buat video ni, korang layan je lah kita tengok preparation macam mana kita pasang apa semua, korang layan je lah."
+  ],
+  [
+   45.04,
+   45.9,
+   "Ok, let's go guys."
+  ]
+ ],
+ "drop_words": [
+  3.68,
+  20.08,
+  45.04
+ ]
+}
