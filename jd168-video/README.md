@@ -2,7 +2,7 @@
 
 Video menegak 1080×1920, 30 fps, ~53.7 s, disunting dengan [HyperFrames](https://hyperframes.heygen.com).
 
-- **Hasil render:** `renders/jd168-preparation.mp4`
+- **Hasil render:** `renders/jd168-preparation.mp4` (H.264, dimampatkan untuk git; render semula untuk master kualiti penuh)
 - **Transkrip:** `TRANSCRIPT.md` (penuh + selepas suntingan)
 
 ## Struktur suntingan
